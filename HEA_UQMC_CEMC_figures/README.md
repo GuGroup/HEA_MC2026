@@ -1,16 +1,8 @@
 # HEA UQMC and CEMC Figure Reproduction Package
 
-This package reproduces Table 1, Figs. 1-6 and Figs. S6-S15 from the supplied Manuscript and Supporting Information. It includes numerical plotting data, portable plotting code, the original C++ simulation backends and model inputs, commands for generating and reusing CEMC slabs, and validation records.
+This package reproduces 22 figures (1–6 and S6–S21) and three tables (1, S10 and S12) from the revised manuscript and Supporting Information. Keep the whole package together. Shared analysis modules and data files are resolved relative to the scripts.
 
-## Reproduce Table 1
-
-```bash
-python Table_1/reproduce.py
-```
-
-`Table_1/` is a standalone folder containing paired scores for 10,000 trials per dataset (12 datasets), the calculation code, a manuscript reference, and generated CSV, Markdown and HTML tables. Only NumPy is required. See `Table_1/README.md` for definitions and verification details. All 52 displayed probabilities match Table 1. Two percentile endpoints differ from the supplied manuscript by 0.01; the calculated values and manuscript values are both documented, without modifying the input data. The figure-only launcher does not run the table script.
-
-## Quick start: reproduce the figures
+## Reproduce the figures and tables
 
 Use Python 3.14 with the validated package versions, or a compatible Python environment:
 
@@ -20,33 +12,57 @@ conda activate hea-figures
 cd /path/to/HEA_UQMC_CEMC_figures
 python -m pip install -r requirements.txt
 python reproduce_all_figures.py
+python reproduce_all_tables.py
 ```
 
 To reproduce only one figure:
 
 ```bash
 python Fig_1/plot.py
-python Fig_S12/plot.py
+python Fig_S15/plot.py
 ```
 
-Each figure folder contains `plot.py`, `figure.json`, `data/`, generated `outputs/`, and any required local plotting modules. Its scripts resolve paths from their own location, so they also work when invoked from another current directory. Each folder can be used independently with the listed Python dependencies. Individual panels retain the original numerical values; combined figures add panel labels and dataset names. Fig. S10 is split into two pages with six rows each.
+### Reproduce Tables 1, S10 and S12
+
+From the figure package directory, use the same Python environment as for the figures.
+
+```bash
+python reproduce_all_tables.py
+```
+
+Each table also has its own `reproduce.py`. Table 1 and Table S10 report improvement probabilities for 2000 K, 300 K and the jointly selected Best temperature. Table S12 reports mean activity and the change relative to the baseline. Each script checks the displayed values against the revised document and writes CSV, Markdown, HTML and validation files under its own `outputs/` directory.
+
+### Figure and table index
+
+Figure S13 spans two pages. See [Figure S7](Fig_S7/README.md) for the two temperature-selection conventions.
 
 | Folder | Contents |
 |---|---|
-| `Table_1` | Paired trial scores, improvement probabilities and percentile intervals for all 12 datasets |
+| `Table_1` | Improvement probabilities at fixed and jointly selected temperatures |
+| `Table_S10` | Composition-error sensitivity |
+| `Table_S12` | Mean activity by annealing protocol |
 | `Fig_1` | Study 1; Study 2 ML4; Study 3 fcc(100) hollow: probability-colored 3D metric plots |
 | `Fig_2` | The same three datasets: most-probable-trial activity maps |
 | `Fig_3` | Equiatomic surface composition and Warren-Cowley order |
-| `Fig_4` | Equiatomic BE densities: homogeneous, CEMC and layer-shuffled CEMC |
+| `Fig_4` | Equiatomic BE densities and activity per site for homogeneous, CEMC and layer-shuffled CEMC |
 | `Fig_5` | Homogeneous BE distributions with activity volcanoes |
 | `Fig_6` | Conditional BE probability masses and containment |
-| `Fig_S6` | Study 2 ML1, ML2, ML3, ML5, ML6: 3D metric plots |
-| `Fig_S7` | Study 3 fcc(100) bridge, fcc(110) long bridge, fcc(111) hollow, fcc(111) top: 3D metric plots |
-| `Fig_S8` | Study 2 ML1, ML2, ML3, ML5, ML6: most-probable activity maps |
-| `Fig_S9` | The four remaining Study 3 sites: most-probable activity maps |
-| `Fig_S10` | Best-performing-trial activity maps for Study 1, all six MLs, and all five HER sites |
-| `Fig_S11` | Continuous recall for Study 2 ML1-ML6 |
-| `Fig_S12` | Continuous recall for all five HER sites and Study 1 |
+| `Fig_S6` | Temperature dependence of agreement |
+| `Fig_S7` | Sensitivity to composition uncertainty |
+| `Fig_S8` | Fixed-temperature CEMC histograms |
+| `Fig_S9` | Study 2 ML1, ML2, ML3, ML5, ML6: 3D metric plots |
+| `Fig_S10` | Study 3 fcc(100) bridge, fcc(110) long bridge, fcc(111) hollow, fcc(111) top: 3D metric plots |
+| `Fig_S11` | Study 2 ML1, ML2, ML3, ML5, ML6: most-probable activity maps |
+| `Fig_S12` | The four remaining Study 3 sites: most-probable activity maps |
+| `Fig_S13` | Best-performing-trial activity maps for Study 1, all six MLs, and all five HER sites |
+| `Fig_S14` | Continuous recall for Study 2 ML1-ML6 |
+| `Fig_S15` | Continuous recall for all five HER sites and Study 1 |
+| `Fig_S16` | Layer compositions |
+| `Fig_S17` | H binding energy densities |
+| `Fig_S18` | Non-equiatomic surfaces |
+| `Fig_S19` | Element-conditioned H binding energy probability mass |
+| `Fig_S20` | Validation at composition-weighted lattice constants |
+| `Fig_S21` | Energy traces during annealing |
 
 ## Directory layout
 
@@ -55,7 +71,9 @@ HEA_UQMC_CEMC_figures/
   README.md
   requirements.txt
   reproduce_all_figures.py
-  Fig_1/, Fig_2/, Fig_S6/ ... Fig_S12/
+  reproduce_all_tables.py
+  Table_1/, Table_S10/, Table_S12/
+  Fig_1/ ... Fig_6/, Fig_S6/ ... Fig_S21/
   workflows/
     PtPdRhRuIr_fcc111/           # Study 2 ML1-ML6
       Study1/                   # Study 1, same physical facet, original backend/format
@@ -181,9 +199,12 @@ Credentials, host login settings, job logs, caches, and compiled binaries are no
 
 ## Validation
 
+Run `python validation/verify_revision.py` after both launchers. It checks table comparisons, the shared probability grids, the activity sums, figure numbering and image files. The revision was also tested in a relocated copy under Python 3.13, NumPy 2.3.5, pandas 2.3.3, SciPy 1.16.3, Matplotlib 3.10.6 and Pillow 12.0.0. Earlier workflow validation records describe the simulation backends.
+
+
 The `validation/` records document the checks performed while packaging:
 
-- All nine figure scripts ran successfully, producing every requested panel.
+- All 22 figure scripts ran successfully, producing every requested panel.
 - All 11 Study 2/3 datasets reproduce the original temperature selection, most-probable and best trial IDs, and histogram probabilities from their full metric tables.
 - The 11 Study 2/3 histogram panels are pixel-identical to the source PNGs in the validated environment. Study 1 preserves identical plotted inputs, with about 98.8% identical image pixels; rendering differences remain.
 - All continuous-recall arrays match their original computation/reference values.
@@ -191,11 +212,11 @@ The `validation/` records document the checks performed while packaging:
 - Study 1 also has a packed-slab regeneration and log-activity comparison check.
 - A full 40-trial Study 3 activity shard was processed and its metric values compared with the original tables.
 
-These checks do not claim that the entire multi-terabyte, 10,000-trial production simulation was rerun. Different compiler, standard-library, MPI, or Python versions may produce small numerical or rendering differences. `manifest_sha256.json` verifies the delivered files.
+These checks do not claim that the entire multi-terabyte, 10,000-trial production simulation was rerun. Different compiler, standard-library, MPI, or Python versions may produce small numerical or rendering differences. `manifest_sha256.json` records SHA-256 digests of the distributed Git blobs before local line-ending conversions or plot regeneration.
 
 ## Equiatomic workflows and figure details
 
-The archive now includes all 16 requested figures: 1-6 and S6-S15. New figure folders are `Fig_3`, `Fig_4`, `Fig_5`, `Fig_6`, `Fig_S13`, `Fig_S14`, and `Fig_S15`. Each has a portable `plot.py`, numeric data, an English README and regenerated PNG/PDF outputs.
+Equiatomic analyses use the supplied site-specific ensembles and exported models.
 
 ```bash
 pip install -r requirements.txt
@@ -209,12 +230,12 @@ python analysis/equiatomic/recompute.py
 | Figure | Contents |
 |---|---|
 | 3 | Surface composition and Warren-Cowley curves, Pt fcc111 and Fe fcc100 |
-| 4 | Homogeneous/CEMC/layer-shuffled BE densities, Pt fcc111 and Fe fcc100 hollow |
+| 4 | BE distributions and activity contributions, Pt fcc111 and Fe fcc100 hollow |
 | 5 | Homogeneous BE distributions and activity volcanoes |
 | 6 | Conditional BE mass and containment, Pt fcc111 and Fe fcc100 hollow |
-| S13 | Final layer-pair compositions for all four facets |
-| S14 | Zero-shift H-BE densities for the other four Fe facet/site cases |
-| S15 | Shifted conditional H-BE mass and containment for those cases |
+| S16 | Final layer-pair compositions for all four facets |
+| S17 | Zero-shift H-BE densities for the other four Fe facet/site cases |
+| S19 | Shifted conditional H-BE mass and containment for those cases |
 
 An independent `equi-atomic/` folder is supplied under each of:
 
@@ -225,6 +246,6 @@ An independent `equi-atomic/` folder is supplied under each of:
 
 Their English READMEs describe compilation, full 20-run CEMC generation, 10 K snapshot generation, ASE/CIF export, reuse of structures with another adsorption model, and exact BE shifts. Complete equiatomic ensembles are small enough to include: six historical site cases each contain 20 homogeneous slabs and 380 CEMC snapshots; four additional dense archives contain 3,440 snapshots each. Geometry is stored once per ensemble and atom identities are compressed losslessly. The original dense archive coordinate precision is retained.
 
-For exact historical figure reproduction, retain the site-specific seeds supplied in the configurations. For new predictions, one CEMC ensemble per physical facet can be reused with compatible site models via `--structures`. See `analysis/equiatomic/README.md` for statistical conventions and validation. All original pre-extension model/data files are preserved; only shared README/requirements/figure-launcher/manifest files are updated.
+For exact historical figure reproduction, retain the site-specific seeds supplied in the configurations. For new predictions, one CEMC ensemble per physical facet can be reused with compatible site models via `--structures`. See `analysis/equiatomic/README.md` for statistical conventions and validation.
 
 Validation: four C++ backends compiled, one complete 19-temperature trajectory per facet matched the original atomic numbers exactly, and all supplied equiatomic numeric figure tables agreed with recalculation within floating-point precision. Composite plots are rerendered from numbers and visually checked; typography and spacing are not guaranteed pixel-identical to the Word images. The Fig. 4 Fe layer-shuffled activity is 0.1621249547, matching the supplied figure (0.16).

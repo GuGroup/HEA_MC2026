@@ -1,6 +1,6 @@
 {
   "figure": "Fig_S11",
-  "type": "recall",
+  "type": "activity",
   "panels": [
     {
       "dataset": "Pt_ML1",
@@ -54,23 +54,6 @@
       "label": "(c) Study 2: ML3"
     },
     {
-      "dataset": "Pt_ML4",
-      "case": {
-        "source": "/home/jinsookim/HEA_MC/PtPdRhRuIr/fit_exp/hea_uq_cemc_cpp_v1.0/trial_global_composition_shift_3bit/logmean_slab_kde_analysis/ML4",
-        "system": "Pt",
-        "ml": 4,
-        "label": "Study 2: ML4",
-        "n": 342,
-        "files": {
-          "histogram": "/home/jinsookim/HEA_MC/PtPdRhRuIr/fit_exp/hea_uq_cemc_cpp_v1.0/trial_global_composition_shift_3bit/logmean_slab_kde_analysis/ML4/ML4_log_activity_cemc_random_3d_histogram_with_axis_marginals.png",
-          "most_probable": "/home/jinsookim/HEA_MC/PtPdRhRuIr/fit_exp/hea_uq_cemc_cpp_v1.0/trial_global_composition_shift_3bit/logmean_slab_kde_analysis/ML4/ML4_log_activity_kde_representative_activity_values.csv",
-          "best": "/home/jinsookim/HEA_MC/PtPdRhRuIr/fit_exp/hea_uq_cemc_cpp_v1.0/trial_global_composition_shift_3bit/logmean_slab_kde_analysis/ML4/ML4_log_activity_best_tau_mse_crps_activity_values.csv",
-          "recall": "/home/jinsookim/HEA_MC/PtPdRhRuIr/fit_exp/hea_uq_cemc_cpp_v1.0/trial_global_composition_shift_3bit/logmean_slab_kde_analysis/ML4/ML4_log_activity_continuous_recall_analysis.csv"
-        }
-      },
-      "label": "(d) Study 2: ML4"
-    },
-    {
       "dataset": "Pt_ML5",
       "case": {
         "source": "/home/jinsookim/HEA_MC/PtPdRhRuIr/fit_exp/hea_uq_cemc_cpp_v1.0/trial_global_composition_shift_3bit/logmean_slab_kde_analysis/ML5",
@@ -85,7 +68,7 @@
           "recall": "/home/jinsookim/HEA_MC/PtPdRhRuIr/fit_exp/hea_uq_cemc_cpp_v1.0/trial_global_composition_shift_3bit/logmean_slab_kde_analysis/ML5/ML5_log_activity_continuous_recall_analysis.csv"
         }
       },
-      "label": "(e) Study 2: ML5"
+      "label": "(d) Study 2: ML5"
     },
     {
       "dataset": "Pt_ML6",
@@ -102,7 +85,7 @@
           "recall": "/home/jinsookim/HEA_MC/PtPdRhRuIr/fit_exp/hea_uq_cemc_cpp_v1.0/trial_global_composition_shift_3bit/logmean_slab_kde_analysis/ML6/ML6_log_activity_continuous_recall_analysis.csv"
         }
       },
-      "label": "(f) Study 2: ML6"
+      "label": "(e) Study 2: ML6"
     }
   ]
 }

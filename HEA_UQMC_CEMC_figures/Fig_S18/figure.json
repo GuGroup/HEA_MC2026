@@ -1,0 +1,14 @@
+{
+  "figure": "Fig_S18",
+  "script": "plot.py",
+  "outputs": [
+    "outputs/Fig_S18.png",
+    "outputs/Fig_S18.pdf"
+  ],
+  "numeric_data": [
+    "data/H_activity_summary.csv",
+    "data/H_deltaG_distributions.csv",
+    "data/OH_activity_summary.csv",
+    "data/OH_oh_distributions.csv"
+  ]
+}

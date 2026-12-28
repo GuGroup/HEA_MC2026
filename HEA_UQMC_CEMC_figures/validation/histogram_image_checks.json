@@ -18,55 +18,55 @@
     "pixel_equal_fraction": 1.0
   },
   {
-    "figure": "Fig_S6",
+    "figure": "Fig_S9",
     "dataset": "Pt_ML1",
     "same_dimensions": true,
     "pixel_equal_fraction": 1.0
   },
   {
-    "figure": "Fig_S6",
+    "figure": "Fig_S9",
     "dataset": "Pt_ML2",
     "same_dimensions": true,
     "pixel_equal_fraction": 1.0
   },
   {
-    "figure": "Fig_S6",
+    "figure": "Fig_S9",
     "dataset": "Pt_ML3",
     "same_dimensions": true,
     "pixel_equal_fraction": 1.0
   },
   {
-    "figure": "Fig_S6",
+    "figure": "Fig_S9",
     "dataset": "Pt_ML5",
     "same_dimensions": true,
     "pixel_equal_fraction": 1.0
   },
   {
-    "figure": "Fig_S6",
+    "figure": "Fig_S9",
     "dataset": "Pt_ML6",
     "same_dimensions": true,
     "pixel_equal_fraction": 1.0
   },
   {
-    "figure": "Fig_S7",
+    "figure": "Fig_S10",
     "dataset": "Fe_fcc100_bridge",
     "same_dimensions": true,
     "pixel_equal_fraction": 1.0
   },
   {
-    "figure": "Fig_S7",
+    "figure": "Fig_S10",
     "dataset": "Fe_fcc110_bridge",
     "same_dimensions": true,
     "pixel_equal_fraction": 1.0
   },
   {
-    "figure": "Fig_S7",
+    "figure": "Fig_S10",
     "dataset": "Fe_fcc111_fcc",
     "same_dimensions": true,
     "pixel_equal_fraction": 1.0
   },
   {
-    "figure": "Fig_S7",
+    "figure": "Fig_S10",
     "dataset": "Fe_fcc111_top",
     "same_dimensions": true,
     "pixel_equal_fraction": 1.0

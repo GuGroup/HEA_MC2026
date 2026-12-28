@@ -1,25 +1,7 @@
 {
   "figure": "Fig_S12",
-  "type": "recall",
+  "type": "activity",
   "panels": [
-    {
-      "dataset": "Fe_fcc100_hollow",
-      "case": {
-        "source": "/home/jinsookim/HEA_MC/FeCoNiPtPd_HER/fit_exp/uqmc_new_BE_shift_fcc_100/individual_slab_joint_probability_tsne_analysis/hollow/log_activity",
-        "system": "Fe",
-        "facet": "100",
-        "site": "hollow",
-        "label": "Study 3: fcc(100) hollow",
-        "n": 238,
-        "files": {
-          "histogram": "/home/jinsookim/HEA_MC/FeCoNiPtPd_HER/fit_exp/uqmc_new_BE_shift_fcc_100/individual_slab_joint_probability_tsne_analysis/hollow/log_activity/hollow_log_activity_cemc_random_3d_histogram_with_axis_marginals.png",
-          "most_probable": "/home/jinsookim/HEA_MC/FeCoNiPtPd_HER/fit_exp/uqmc_new_BE_shift_fcc_100/individual_slab_joint_probability_tsne_analysis/hollow/log_activity/hollow_log_activity_kde_representative_tsne_activity_values.csv",
-          "best": "/home/jinsookim/HEA_MC/FeCoNiPtPd_HER/fit_exp/uqmc_new_BE_shift_fcc_100/individual_slab_joint_probability_tsne_analysis/hollow/log_activity/fcc100_hollow_log_activity_best_tau_mse_crps_tsne_activity_values.csv",
-          "recall": "/home/jinsookim/HEA_MC/FeCoNiPtPd_HER/fit_exp/uqmc_new_BE_shift_fcc_100/individual_slab_joint_probability_tsne_analysis/hollow/log_activity/hollow_log_activity_continuous_recall_analysis.csv"
-        }
-      },
-      "label": "(a) Study 3: fcc(100) hollow"
-    },
     {
       "dataset": "Fe_fcc100_bridge",
       "case": {
@@ -36,7 +18,7 @@
           "recall": "/home/jinsookim/HEA_MC/FeCoNiPtPd_HER/fit_exp/uqmc_new_BE_shift_fcc_100/individual_slab_joint_probability_tsne_analysis/bridge/log_activity/bridge_log_activity_continuous_recall_analysis.csv"
         }
       },
-      "label": "(b) Study 3: fcc(100) bridge"
+      "label": "(a) Study 3: fcc(100) bridge"
     },
     {
       "dataset": "Fe_fcc110_bridge",
@@ -54,7 +36,7 @@
           "recall": "/home/jinsookim/HEA_MC/FeCoNiPtPd_HER/fit_exp/uqmc_new_BE_shift_fcc_110/individual_slab_joint_probability_tsne_analysis/bridge/log_activity/bridge_log_activity_continuous_recall_analysis.csv"
         }
       },
-      "label": "(c) Study 3: fcc(110) bridge"
+      "label": "(b) Study 3: fcc(110) bridge"
     },
     {
       "dataset": "Fe_fcc111_fcc",
@@ -72,7 +54,7 @@
           "recall": "/home/jinsookim/HEA_MC/FeCoNiPtPd_HER/fit_exp/uqmc_new_BE_shift_fcc_111/individual_slab_joint_probability_tsne_analysis/fcc/log_activity/fcc_log_activity_continuous_recall_analysis.csv"
         }
       },
-      "label": "(d) Study 3: fcc(111) fcc"
+      "label": "(c) Study 3: fcc(111) fcc"
     },
     {
       "dataset": "Fe_fcc111_top",
@@ -90,18 +72,7 @@
           "recall": "/home/jinsookim/HEA_MC/FeCoNiPtPd_HER/fit_exp/uqmc_new_BE_shift_fcc_111/individual_slab_joint_probability_tsne_analysis/top/log_activity/top_log_activity_continuous_recall_analysis.csv"
         }
       },
-      "label": "(e) Study 3: fcc(111) top"
-    },
-    {
-      "dataset": "Pt_Study1",
-      "case": {
-        "system": "Study1",
-        "label": "Study 1: 1400 compositions",
-        "n": 1400,
-        "source": "/home/ktg0829/project/HEA/CEMC/UQMC_new_composition_shift",
-        "recall_n": 1317
-      },
-      "label": "(f) Study 1: 1400 compositions"
+      "label": "(d) Study 3: fcc(111) top"
     }
   ]
 }

@@ -1,10 +1,10 @@
 # Paper reproduction: Rethinking the Role of Homogeneous Surface Models in High-Entropy Alloy Catalyst Screening
 
-This repository contains code and data for reproducing **Table 1, Figures 1-6, and Figures S6-S15** of the manuscript. It includes H adsorption model training/testing, cluster expansion (CE) training/evaluation, uncertainty quantification Monte Carlo (UQMC), cluster expansion Monte Carlo (CEMC), and equiatomic slab analyses for FeCoNiPdPt and PtPdRhRuIr.
+This repository contains code and data for reproducing **Figures 1–6, Figures S6–S21 and Tables 1, S10 and S12** of the manuscript. It includes H adsorption model training/testing, cluster expansion (CE) training/evaluation, uncertainty quantification Monte Carlo (UQMC), cluster expansion Monte Carlo (CEMC), and equiatomic slab analyses for FeCoNiPdPt and PtPdRhRuIr.
 
 ## Get the code and data
 
-Clone the repository to download all four folders and this README together:
+Clone the repository to download all five folders and this README together:
 
 ```bash
 git clone https://github.com/GuGroup/HEA_MC2026.git
@@ -13,31 +13,33 @@ cd HEA_MC2026
 
 Alternatively, select **Code > Download ZIP** on the repository page and extract that single repository download. Open the extracted repository folder before following the instructions below. All required package files are stored directly in this repository; separate Release downloads are not required.
 
-The four folders contain English READMEs with detailed instructions. No connection to the original calculation server is required to use the supplied data and code.
+The model and figure packages have English READMEs. No connection to the original calculation server is required to use the supplied data and code.
 
 ## 1. Choose a folder
 
 | Folder | Contents | Main entry point |
 |---|---|---|
+| [Experimental_data_obtain](Experimental_data_obtain/) | Experimental composition and activity data for the three studies | Study-specific scripts and source files |
 | [FeCoNiPdPt_H_adsorption](FeCoNiPdPt_H_adsorption/) | H-adsorbed structures, DFT adsorption energies, regression training code, fitted models, test data and parity plots for five facet/site combinations | `evaluate_all.py` and each site's `train_model.py` |
 | [FeCoNiPdPt_CE](FeCoNiPdPt_CE/) | CE training data, original source, saved models, retraining and holdout evaluation for FeCoNiPdPt fcc(111), fcc(100), and fcc(110) | `run_ce.py` |
 | [PtPdRhRuIr_CE](PtPdRhRuIr_CE/) | CE training data, original source, saved model, retraining and holdout evaluation for PtPdRhRuIr fcc(111) | `run_ce.py` |
-| [HEA_UQMC_CEMC_figures](HEA_UQMC_CEMC_figures/) | Table 1 trial scores and reproduction code, numeric figure data, plotting code, simulation sources and model exports, equiatomic structures, and four facet workflows | `Table_1/reproduce.py`, `reproduce_all_figures.py`, and workflow-specific `run.py` |
+| [HEA_UQMC_CEMC_figures](HEA_UQMC_CEMC_figures/) | Reproduction code and data for Tables 1, S10 and S12, numeric figure data, plotting code, simulation sources and model exports, equiatomic structures, and four facet workflows | `reproduce_all_tables.py`, `reproduce_all_figures.py`, and workflow-specific `run.py` |
 
-The adsorption regression models predict adsorption energy in eV. The CE models predict the original structure-energy target in eV per metal atom. These are different models with different purposes. The figure folder already contains the exported CE and adsorption inputs needed by its simulation backends; retraining the other three packages is not required to reproduce the figures and table or run the supplied workflows.
+The adsorption regression models predict adsorption energy in eV. The CE models predict the original structure-energy target in eV per metal atom. These are different models with different purposes. The figure folder already contains the exported CE and adsorption inputs needed by its simulation backends; retraining the other three packages is not required to reproduce the figures and tables or run the supplied workflows.
 
 ## 2. Repository layout and environments
 
 ```text
 HEA_MC2026/
   README.md
+  Experimental_data_obtain/
   FeCoNiPdPt_H_adsorption/
   FeCoNiPdPt_CE/
   PtPdRhRuIr_CE/
   HEA_UQMC_CEMC_figures/
-    Table_1/
+    Table_1/, Table_S10/, Table_S12/
     Fig_1/ ... Fig_6/
-    Fig_S6/ ... Fig_S15/
+    Fig_S6/ ... Fig_S21/
     workflows/
 ```
 
@@ -45,7 +47,7 @@ The examples below use Linux/Conda. On Windows, use a suitable Linux environment
 
 Use the environment setup in each section below. Separate environments avoid conflicts between pinned dependency versions. Adsorption regression was validated with Python 3.12.7; CE and figure packages were validated with Python 3.14. Installing dependencies requires internet access or a local package mirror. Small numerical or rendering differences may occur with other library/compiler versions.
 
-Python alone is sufficient for plotting, Table 1 reproduction and model evaluation after installing the requirements. CEMC generation additionally requires a C++17 compiler and MPI (`g++`, `mpicxx`, and `mpirun` on `PATH`). Compiled simulation executables are built locally from the included sources.
+Python alone is sufficient for plotting, table reproduction and model evaluation after installing the requirements. CEMC generation additionally requires a C++17 compiler and MPI (`g++`, `mpicxx`, and `mpirun` on `PATH`). Compiled simulation executables are built locally from the included sources.
 
 ## 3. FeCoNiPdPt H adsorption models
 
@@ -185,7 +187,7 @@ python run_ce.py predict --facet 111 --inputs /path/to/structures --output predi
 
 Outputs are under `results/fcc111/`. The holdout/refit distinction and parity-plot conventions described for FeCoNiPdPt also apply here. The original holdout MAE and RMSE are approximately 1.763 and 2.353 meV/atom.
 
-## 6. UQMC, CEMC, manuscript figures and Table 1
+## 6. UQMC, CEMC, manuscript figures and tables
 
 See [HEA_UQMC_CEMC_figures/README.md](HEA_UQMC_CEMC_figures/README.md) for the detailed guide.
 
@@ -202,36 +204,38 @@ python reproduce_all_figures.py
 python Fig_3/plot.py
 ```
 
-This plotting step does not run CEMC or the 10,000-trial UQMC calculation. Each figure folder contains its data, plotting code, English README and outputs. Figures can be rendered without generating new structures.
+This plotting step does not run CEMC or the 10,000-trial UQMC calculation. Keep the package together for shared data and analysis code. Figures can be rendered without generating new structures.
 
 | Figure folders | Contents |
 |---|---|
 | `Fig_1`, `Fig_2` | Study 1, Study 2 ML4 and Study 3 fcc(100) hollow: metric distributions and selected activity maps |
 | `Fig_3` | Equiatomic surface composition and Warren-Cowley order versus temperature |
-| `Fig_4` | BE densities for homogeneous, CEMC and layer-shuffled Pt fcc(111)/Fe fcc(100) hollow slabs |
+| `Fig_4` | BE densities and activity per site for homogeneous, CEMC and layer-shuffled Pt fcc(111)/Fe fcc(100) hollow slabs |
 | `Fig_5` | Homogeneous BE distributions and activity volcanoes |
 | `Fig_6` | Element-conditioned BE probability masses and containment |
-| `Fig_S6`-`Fig_S9` | Metric distributions and activity maps for additional ML/site cases |
-| `Fig_S10` | Best-performing-trial activity maps |
-| `Fig_S11`, `Fig_S12` | Continuous recall analyses |
-| `Fig_S13` | Final layer-pair compositions for all four facets |
-| `Fig_S14`, `Fig_S15` | Additional Fe facet/site BE densities and conditional probability masses |
+| `Fig_S6` | Temperature dependence of agreement |
+| `Fig_S7` | Sensitivity to composition uncertainty |
+| `Fig_S8` | Fixed-temperature CEMC histograms |
+| `Fig_S9`-`Fig_S12` | Metric distributions and activity maps for additional ML/site cases |
+| `Fig_S13` | Best-performing-trial activity maps |
+| `Fig_S14`, `Fig_S15` | Continuous recall analyses |
+| `Fig_S16` | Final layer-pair compositions for all four facets |
+| `Fig_S17`, `Fig_S19` | Additional Fe facet/site BE densities and conditional probability masses |
+| `Fig_S18` | Non-equiatomic surfaces |
+| `Fig_S20` | Validation at composition-weighted lattice constants |
+| `Fig_S21` | Energy traces during annealing |
 
 The equiatomic figures have PNG and vector PDF outputs. See each figure's README for output names and statistical conventions. Composite layouts are regenerated from numeric data; typography and spacing can differ from the embedded Word figures.
 
-### Reproduce Table 1 from the supplied trial scores
+### Reproduce Tables 1, S10 and S12
 
-Run the following from the figure package directory. Table reproduction only requires NumPy; it does not require new CEMC or UQMC calculations.
+From the figure package directory, use the same Python environment as for the figures.
 
 ```bash
-cd /path/to/HEA_MC2026/HEA_UQMC_CEMC_figures
-python -m pip install -r Table_1/requirements.txt
-python Table_1/reproduce.py
+python reproduce_all_tables.py
 ```
 
-[Table_1](HEA_UQMC_CEMC_figures/Table_1/) contains paired CEMC/homogeneous scores for 10,000 trials in each of 12 datasets, the calculation script, the manuscript reference, and generated tables. Outputs are saved under `Table_1/outputs/` as CSV, Markdown and HTML, together with `validation.json`. The figure-only launcher does not run the table script.
-
-All 52 displayed improvement probabilities match the supplied manuscript, including the Average row. Two percentile endpoints differ: the Study 1 delta tau upper endpoint is 0.38 (manuscript 0.39), and the Study 2 ML4 delta CRPS lower endpoint is -0.03 (manuscript -0.04). The calculated values are preserved and the comparison is documented in [Table_1/README.md](HEA_UQMC_CEMC_figures/Table_1/README.md).
+Each table also has its own `reproduce.py`. Table 1 and Table S10 report improvement probabilities for 2000 K, 300 K and the jointly selected Best temperature. Table S12 reports mean activity and the change relative to the baseline. Each script checks the displayed values against the revised document and writes CSV, Markdown, HTML and validation files under its own `outputs/` directory.
 
 ### Run the production UQMC/CEMC workflow
 
@@ -286,7 +290,7 @@ python run.py random --case bridge --ranks 48
 
 The activity commands reuse `outputs/slabs_shared_facet/`. Different composition datasets, facets, schedules, CE models or composition uncertainty settings require their own trajectories. Study 1 has a separate implementation and packed format under `workflows/PtPdRhRuIr_fcc111/Study1/`; follow its README rather than the ML1-ML6 commands.
 
-Full production slab/activity collections are not included because they occupy hundreds of GB per trajectory set. This folder includes the figure and Table 1 data, simulation inputs and real small slab samples. Full UQMC regeneration requires substantial storage and computing time. Read the package README for shard boundaries, restart behavior, model overrides and postprocessing.
+Full production slab/activity collections are not included because they occupy hundreds of GB per trajectory set. This folder includes the figure and table data, simulation inputs and real small slab samples. Full UQMC regeneration requires substantial storage and computing time. Read the package README for shard boundaries, restart behavior, model overrides and postprocessing.
 
 ### Run or reuse equiatomic CEMC calculations
 
@@ -321,4 +325,4 @@ From the figure package root, recompute the equiatomic numerical inputs and comp
 python analysis/equiatomic/recompute.py
 ```
 
-This evaluates stored structures and reconstructs the deterministic layer-shuffled controls; it does not rerun CEMC. Fig. 4/5/S14 use zero BE shifts, whereas Fig. 6/S15 preserve the nonzero shifts used by their original source plots. Fig. 3 uses the topmost layer; Fig. S13 pools symmetric layer pairs. Exact definitions and shifts are documented inside the package.
+This evaluates stored structures and reconstructs the deterministic layer-shuffled controls; it does not rerun CEMC. Fig. 4/5/S17 use zero BE shifts, whereas Fig. 6/S19 preserve the nonzero shifts used by their original source plots. Fig. 3 uses the topmost layer; Fig. S16 pools symmetric layer pairs. Exact definitions and shifts are documented inside the package.

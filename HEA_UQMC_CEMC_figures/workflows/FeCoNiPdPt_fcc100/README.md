@@ -24,4 +24,4 @@ The sample contains trial 0, composition 0, run 0, and all 18 temperatures. The 
 
 ## Equiatomic calculations
 
-See [equi-atomic/README.md](equi-atomic/README.md) for the independent 20-run equiatomic CEMC calculations and Figures 3-6, S13-S15.
+See [equi-atomic/README.md](equi-atomic/README.md) for the independent 20-run equiatomic CEMC calculations and Figures 3-6, S16-S19.

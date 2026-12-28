@@ -615,19 +615,19 @@
     "source": "/home/jinsookim/HEA_MC/FeCoNiPtPd_HER/equi-atomic/surface_layer_inplance_WC/100/surface_inplane_1NN_WC_vs_temperature_10K_smoothed_metadata.json",
     "sha256": "817f35c42b5be0231da3bfe8c0fb45e2b4a0482a20ff9dd1782475211939b390"
   },
-  "Fig_S13/data/Pt.csv": {
+  "Fig_S16/data/Pt.csv": {
     "source": "/home/jinsookim/HEA_MC/PtPdRhRuIr/equi-atomic/slabs/layer_pair_element_fractions_20slabs.csv",
     "sha256": "f7565c9f8fd3a5b4bb675fa80871afaf5cdbde3e239a9412fb29a2e1d8e180de"
   },
-  "Fig_S13/data/Fe100.csv": {
+  "Fig_S16/data/Fe100.csv": {
     "source": "/home/jinsookim/HEA_MC/FeCoNiPtPd_HER/equi-atomic/100/layer_composition_analysis/hollow/data_by_temperature/fcc100_hollow_0298K_layer_pair_element_fractions_20runs.csv",
     "sha256": "8dd55a90c9307e1137ed8ba38a2c80a741887395bf9b631aaad59d2f624ee1d9"
   },
-  "Fig_S13/data/Fe110.csv": {
+  "Fig_S16/data/Fe110.csv": {
     "source": "/home/jinsookim/HEA_MC/FeCoNiPtPd_HER/equi-atomic/110/layer_composition_analysis/bridge/data_by_temperature/fcc110_bridge_0298K_layer_pair_element_fractions_20runs.csv",
     "sha256": "887db6261455f0ed9740eba8d70e6783f74e60c59c7a3567289f87a07461c340"
   },
-  "Fig_S13/data/Fe111.csv": {
+  "Fig_S16/data/Fe111.csv": {
     "source": "/home/jinsookim/HEA_MC/FeCoNiPtPd_HER/equi-atomic/111/layer_composition_analysis/hollow/data_by_temperature/fcc111_hollow_0298K_layer_pair_element_fractions_20runs.csv",
     "sha256": "9213318ffe3eb76166324105578605db2edfbeb5af0d145200de9d3ce41183da"
   },
@@ -703,83 +703,83 @@
     "source": "/home/jinsookim/HEA_MC/FeCoNiPtPd_HER/equi-atomic/new_BE_shift_completed_sites_log_KDE_peak/by_facet_site/fcc100_hollow/hbe_distribution_analysis_1x3/plots_by_temperature/all_temperatures_average_element_deltaG_H_distribution_no_be_shift_1x3.png",
     "sha256": "aae4fe6e79800dbec5c293483cab00c12164f2ca0db84370f1f8f4f4adc4f152"
   },
-  "Fig_S15/data/fcc100_bridge/all_temperatures_probability_mass_weighted_histograms.png": {
+  "Fig_S19/data/fcc100_bridge/all_temperatures_probability_mass_weighted_histograms.png": {
     "source": "/home/jinsookim/HEA_MC/FeCoNiPtPd_HER/equi-atomic/new_BE_shift_completed_sites_log_KDE_peak/by_facet_site/fcc100_bridge/probability_mass_weighted_histogram_1x5/all_temperatures_probability_mass_weighted_histograms.png",
     "sha256": "7350b2f4fcea9b8f8a4dc176f52bc810aa4ba87db42773dc882f082e89c69f15"
   },
-  "Fig_S15/data/fcc100_bridge/weighted_histogram_bin_data.csv": {
+  "Fig_S19/data/fcc100_bridge/weighted_histogram_bin_data.csv": {
     "source": "/home/jinsookim/HEA_MC/FeCoNiPtPd_HER/equi-atomic/new_BE_shift_completed_sites_log_KDE_peak/by_facet_site/fcc100_bridge/probability_mass_weighted_histogram_1x5/weighted_histogram_bin_data.csv",
     "sha256": "11e1285696011c2e12e213bfa54947aa01c11ba44daf7302927f38ea2cb830f5"
   },
-  "Fig_S15/data/fcc100_bridge/metadata.json": {
+  "Fig_S19/data/fcc100_bridge/metadata.json": {
     "source": "/home/jinsookim/HEA_MC/FeCoNiPtPd_HER/equi-atomic/new_BE_shift_completed_sites_log_KDE_peak/by_facet_site/fcc100_bridge/probability_mass_weighted_histogram_1x5/metadata.json",
     "sha256": "5126dbac647c95f879832f0888cf5a5b45ae5c2b125a5cfc1d6b8bd43dd89dfb"
   },
-  "Fig_S15/data/fcc100_bridge/BE_shifts.csv": {
+  "Fig_S19/data/fcc100_bridge/BE_shifts.csv": {
     "source": "/home/jinsookim/HEA_MC/FeCoNiPtPd_HER/equi-atomic/new_BE_shift_completed_sites_log_KDE_peak/selected_shift_sources/fcc100_bridge/kde_smoothed/log_kde_representative_trial_BE_shifts.csv",
     "sha256": "f9b2e0f112d5fc568e4397c564fa1d8f6ee1f1b2beb5adffc2bc1a44900e5655"
   },
-  "Fig_S14/data/fcc100_bridge_reference.png": {
+  "Fig_S17/data/fcc100_bridge_reference.png": {
     "source": "/home/jinsookim/HEA_MC/FeCoNiPtPd_HER/equi-atomic/new_BE_shift_completed_sites_log_KDE_peak/by_facet_site/fcc100_bridge/hbe_distribution_analysis_1x3/plots_by_temperature/all_temperatures_average_element_deltaG_H_distribution_no_be_shift_1x3.png",
     "sha256": "6c69c4eb592dbf43235444f60e5fd8ab96cf494675572d231af25e68b588d7fb"
   },
-  "Fig_S15/data/fcc110_bridge/all_temperatures_probability_mass_weighted_histograms.png": {
+  "Fig_S19/data/fcc110_bridge/all_temperatures_probability_mass_weighted_histograms.png": {
     "source": "/home/jinsookim/HEA_MC/FeCoNiPtPd_HER/equi-atomic/new_BE_shift_completed_sites_log_KDE_peak/by_facet_site/fcc110_bridge/probability_mass_weighted_histogram_1x5/all_temperatures_probability_mass_weighted_histograms.png",
     "sha256": "0b8c0a00497c785f3e2f7723ea97f5c3c6d8c2cf262d2b5ae3070e8ae878dfd7"
   },
-  "Fig_S15/data/fcc110_bridge/weighted_histogram_bin_data.csv": {
+  "Fig_S19/data/fcc110_bridge/weighted_histogram_bin_data.csv": {
     "source": "/home/jinsookim/HEA_MC/FeCoNiPtPd_HER/equi-atomic/new_BE_shift_completed_sites_log_KDE_peak/by_facet_site/fcc110_bridge/probability_mass_weighted_histogram_1x5/weighted_histogram_bin_data.csv",
     "sha256": "004fc01f4a72bfca2aa3470d1cad7349e2c20b414f4eef9bdd7375baf8c82325"
   },
-  "Fig_S15/data/fcc110_bridge/metadata.json": {
+  "Fig_S19/data/fcc110_bridge/metadata.json": {
     "source": "/home/jinsookim/HEA_MC/FeCoNiPtPd_HER/equi-atomic/new_BE_shift_completed_sites_log_KDE_peak/by_facet_site/fcc110_bridge/probability_mass_weighted_histogram_1x5/metadata.json",
     "sha256": "f95deb8d5da1ff875622a04be1ffe8110f6406824ddbc3d87e0402e027039d1c"
   },
-  "Fig_S15/data/fcc110_bridge/BE_shifts.csv": {
+  "Fig_S19/data/fcc110_bridge/BE_shifts.csv": {
     "source": "/home/jinsookim/HEA_MC/FeCoNiPtPd_HER/equi-atomic/new_BE_shift_completed_sites_log_KDE_peak/selected_shift_sources/fcc110_bridge/kde_smoothed/log_kde_representative_trial_BE_shifts.csv",
     "sha256": "7b8d532677fac602a003f24d658d25945dcbe4e01a94ffd4bfef78bb4e3289af"
   },
-  "Fig_S14/data/fcc110_bridge_reference.png": {
+  "Fig_S17/data/fcc110_bridge_reference.png": {
     "source": "/home/jinsookim/HEA_MC/FeCoNiPtPd_HER/equi-atomic/new_BE_shift_completed_sites_log_KDE_peak/by_facet_site/fcc110_bridge/hbe_distribution_analysis_1x3/plots_by_temperature/all_temperatures_average_element_deltaG_H_distribution_no_be_shift_1x3.png",
     "sha256": "420f5c984cd76bc89993055d73443ae9955ce34a99efd0c1d61147aad6ba9e1d"
   },
-  "Fig_S15/data/fcc111_hollow/all_temperatures_probability_mass_weighted_histograms.png": {
+  "Fig_S19/data/fcc111_hollow/all_temperatures_probability_mass_weighted_histograms.png": {
     "source": "/home/jinsookim/HEA_MC/FeCoNiPtPd_HER/equi-atomic/new_BE_shift_completed_sites_log_KDE_peak/by_facet_site/fcc111_hollow/probability_mass_weighted_histogram_1x5/all_temperatures_probability_mass_weighted_histograms.png",
     "sha256": "1644d7f2175aab76fa8b322801e685be4f9c849548ff949ddfdab9cb1edc27db"
   },
-  "Fig_S15/data/fcc111_hollow/weighted_histogram_bin_data.csv": {
+  "Fig_S19/data/fcc111_hollow/weighted_histogram_bin_data.csv": {
     "source": "/home/jinsookim/HEA_MC/FeCoNiPtPd_HER/equi-atomic/new_BE_shift_completed_sites_log_KDE_peak/by_facet_site/fcc111_hollow/probability_mass_weighted_histogram_1x5/weighted_histogram_bin_data.csv",
     "sha256": "391b480673d97f4116abdfbe806a68b4bc10b815e5e4705c5f34fb94195d0a35"
   },
-  "Fig_S15/data/fcc111_hollow/metadata.json": {
+  "Fig_S19/data/fcc111_hollow/metadata.json": {
     "source": "/home/jinsookim/HEA_MC/FeCoNiPtPd_HER/equi-atomic/new_BE_shift_completed_sites_log_KDE_peak/by_facet_site/fcc111_hollow/probability_mass_weighted_histogram_1x5/metadata.json",
     "sha256": "0ee9b0283319188568ffdf20230b1d470f39ee1dda4cf5111c61acbe9c83404f"
   },
-  "Fig_S15/data/fcc111_hollow/BE_shifts.csv": {
+  "Fig_S19/data/fcc111_hollow/BE_shifts.csv": {
     "source": "/home/jinsookim/HEA_MC/FeCoNiPtPd_HER/equi-atomic/new_BE_shift_completed_sites_log_KDE_peak/selected_shift_sources/fcc111_hollow/kde_smoothed/log_kde_representative_trial_BE_shifts.csv",
     "sha256": "791e853ba249aa74e4a1163e782554e7d26a392296eeeb313511cca5b0d4a3f2"
   },
-  "Fig_S14/data/fcc111_hollow_reference.png": {
+  "Fig_S17/data/fcc111_hollow_reference.png": {
     "source": "/home/jinsookim/HEA_MC/FeCoNiPtPd_HER/equi-atomic/new_BE_shift_completed_sites_log_KDE_peak/by_facet_site/fcc111_hollow/hbe_distribution_analysis_1x3/plots_by_temperature/all_temperatures_average_element_deltaG_H_distribution_no_be_shift_1x3.png",
     "sha256": "8b61fc2b71a41588876bd141f7d665cb0327ee92d489ae3b7c20055c850bcaef"
   },
-  "Fig_S15/data/fcc111_top/all_temperatures_probability_mass_weighted_histograms.png": {
+  "Fig_S19/data/fcc111_top/all_temperatures_probability_mass_weighted_histograms.png": {
     "source": "/home/jinsookim/HEA_MC/FeCoNiPtPd_HER/equi-atomic/new_BE_shift_completed_sites_log_KDE_peak/by_facet_site/fcc111_top/probability_mass_weighted_histogram_1x5/all_temperatures_probability_mass_weighted_histograms.png",
     "sha256": "243e492d1426c26293d71b70bde1a1f1343ec40a57c3d00a42dae5ed5b2d987c"
   },
-  "Fig_S15/data/fcc111_top/weighted_histogram_bin_data.csv": {
+  "Fig_S19/data/fcc111_top/weighted_histogram_bin_data.csv": {
     "source": "/home/jinsookim/HEA_MC/FeCoNiPtPd_HER/equi-atomic/new_BE_shift_completed_sites_log_KDE_peak/by_facet_site/fcc111_top/probability_mass_weighted_histogram_1x5/weighted_histogram_bin_data.csv",
     "sha256": "a11de8a204fe79749c3d8436d9afd97fb2ef203bf5a79a724f827c28020dd469"
   },
-  "Fig_S15/data/fcc111_top/metadata.json": {
+  "Fig_S19/data/fcc111_top/metadata.json": {
     "source": "/home/jinsookim/HEA_MC/FeCoNiPtPd_HER/equi-atomic/new_BE_shift_completed_sites_log_KDE_peak/by_facet_site/fcc111_top/probability_mass_weighted_histogram_1x5/metadata.json",
     "sha256": "6891ef08b533df890d4c6a62142b25b2adcc7a88a66c75c1d704b67e3b5b93bc"
   },
-  "Fig_S15/data/fcc111_top/BE_shifts.csv": {
+  "Fig_S19/data/fcc111_top/BE_shifts.csv": {
     "source": "/home/jinsookim/HEA_MC/FeCoNiPtPd_HER/equi-atomic/new_BE_shift_completed_sites_log_KDE_peak/selected_shift_sources/fcc111_top/kde_smoothed/log_kde_representative_trial_BE_shifts.csv",
     "sha256": "ba048ce8edf6613fb520a55cb405f5da7f2990f5d2c9d345961aab999a5a1cd6"
   },
-  "Fig_S14/data/fcc111_top_reference.png": {
+  "Fig_S17/data/fcc111_top_reference.png": {
     "source": "/home/jinsookim/HEA_MC/FeCoNiPtPd_HER/equi-atomic/new_BE_shift_completed_sites_log_KDE_peak/by_facet_site/fcc111_top/hbe_distribution_analysis_1x3/plots_by_temperature/all_temperatures_average_element_deltaG_H_distribution_no_be_shift_1x3.png",
     "sha256": "708a1d477fbae058b568e2b848023d3dcf8a8b3989af12f40e66c7e7307aafc7"
   },

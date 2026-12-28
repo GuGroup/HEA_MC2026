@@ -1,15 +1,11 @@
-# Figure 4: Surface-composition-weighted binding-energy density
+# Figure 4 — Binding energy and activity per site
 
-a: PtPdRhRuIr fcc(111) OH top; b: FeCoNiPdPt fcc(100) H hollow. Columns: homogeneous, CEMC and CEMC with within-layer shuffling.
+From the package root with the dependencies in `requirements.txt` installed, run `python Fig_4/plot.py`. Keep the package together so shared inputs and analysis modules remain available. PNG and PDF files are written to `outputs/`.
 
-From the package root:
+Rows show OH on PtPdIrRhRu fcc(111) top and H on FeCoNiPdPt fcc(100) hollow. The first three columns separate the homogeneous, CEMC and layer-shuffled ensembles. The last column compares their activity contributions by energy. Vertical lines mark the volcano optima.
 
-```bash
-python Fig_4/plot.py
-```
+The distributions use zero BE shifts, 20 initial homogeneous slabs and 19 snapshots for each of 20 annealed runs. Element-weighted densities use a Gaussian kernel with a width of 1.5 bins. The reference PNGs cover the first three columns only.
 
-Alternatively run `python plot.py` in this folder. The script resolves data relative to its own location and needs only this figure folder and Python dependencies from the root `requirements.txt`. Outputs are `outputs/Fig_4.png` (300 dpi) and `outputs/Fig_4.pdf` (vector). Supplied reference PNGs are provenance/comparison files, never inputs to `plot.py`.
+Run `python analysis/equiatomic/activity.py` to recompute the fourth column from stored site energies. For each method, each energy contributes exp(−|E − Eopt| / kBT) divided by the number of sites at T = 298 K. The energy grid is four times finer than the original binning. Raw contributions sum to the mean activity in the metadata. The displayed curves use Gaussian smoothing (σ = 2 fine bins) and shape-preserving cubic interpolation over ±0.2 eV around the optimum. Sum `*_contributions.csv` before smoothing to recover totals. `*_activity.csv` contains the interpolated lines.
 
-Zero BE shifts. All 19 stored CEMC temperatures are pooled, with 20 runs each; homogeneous distributions use the 20 initial slabs. Element curves integrate to the corresponding surface/zone-1 fractions. The original 13-bin Gaussian kernel (sigma=1.5 bins) is retained. Activity values are full-precision in metadata; plot labels show two significant figures. The figure values are reproduced from structures, not digitized from a raster. The manuscript prose mentions a layer-shuffled activity of 0.038 for Fe fcc(100); its figure and source calculations instead give 0.1621249547 (displayed 0.16).
-
-`data/` contains the exact source tables or newly recalculated numeric curves with their metadata. Plot layout is assembled by the portable script; fonts and panel spacing may differ from the embedded Word figure. Scientific values, binning and statistical conventions are preserved. To repeat the structure-to-energy/surface analysis and numeric comparisons, run `python analysis/equiatomic/recompute.py` from the package root. To rerun CEMC itself, use the appropriate `workflows/FACET/equi-atomic/README.md`.
+Run `python analysis/equiatomic/recompute.py` to evaluate the stored structures and regenerate both the densities and the activity curves.

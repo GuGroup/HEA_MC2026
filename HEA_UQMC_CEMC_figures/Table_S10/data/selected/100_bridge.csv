@@ -1,0 +1,4 @@
+case,temperature,tau,mse,crps
+100_bridge,2000,5044,4023,4106
+100_bridge,300,5447,3712,4560
+100_bridge,Best,5990,5348,5400

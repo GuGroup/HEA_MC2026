@@ -6,4 +6,4 @@ Run `python plot.py` from this folder, or invoke this script by its full path. I
 - (b) Study 2: ML4
 - (c) Study 3: fcc(100) hollow
 
-The plotting data preserve the original selected trial IDs, experiment values, t-SNE or physical-grid coordinates, and scaling. The `analysis_data/` folder at the package root contains the complete trial-level metric tables and provenance needed to audit selections. `Fig_S10` writes two pages with six rows each.
+The plotting data preserve the original selected trial IDs, experiment values, t-SNE or physical-grid coordinates, and scaling. The `analysis_data/` folder at the package root contains the complete trial-level metric tables and provenance needed to audit selections. `Fig_S13` writes two pages with six rows each.

@@ -23,7 +23,7 @@ def surface():
    a,b=pair.split('-');vals=allw[:,:,elements.index(a),elements.index(b)];count=np.isfinite(vals).sum(axis=1);v=np.divide(np.nansum(vals,axis=1),count,out=np.full(len(T),np.nan),where=count>0);tmap=dict(zip(T,v));v=np.asarray([tmap[int(t)] for t in g.temperature_K]);errs += [float(np.nanmax(abs(v-g.raw_mean_WC_alpha))),float(np.nanmax(abs(smooth(g.temperature_K.to_numpy(),v)-g.smoothed_mean_WC_alpha)))]
   CHECK[tag+'_surface_composition_WC_max_error']=max(errs)
  for tag,facet,site in [('Pt','PtPdRhRuIr_fcc111','top'),('Fe100','FeCoNiPdPt_fcc100','hollow'),('Fe110','FeCoNiPdPt_fcc110','bridge'),('Fe111','FeCoNiPdPt_fcc111','hollow')]:
-  d=np.load(R/'workflows'/facet/'equi-atomic/cases'/site/'structures.npz');z=d['Z'][-1];zz=(d['scaled_positions']@d['cell_A'])[:,2];keys=np.round(zz,6);layers=[np.flatnonzero(keys==v) for v in sorted(set(keys))];tab=pd.read_csv(R/'Fig_S13/data'/f'{tag}.csv');err=0.
+  d=np.load(R/'workflows'/facet/'equi-atomic/cases'/site/'structures.npz');z=d['Z'][-1];zz=(d['scaled_positions']@d['cell_A'])[:,2];keys=np.round(zz,6);layers=[np.flatnonzero(keys==v) for v in sorted(set(keys))];tab=pd.read_csv(R/'Fig_S16/data'/f'{tag}.csv');err=0.
   for col in tab.columns:
    if col in ['Layer pair','Total (%)']:continue
    e=col.split()[0];v=[100*(z[:,np.r_[layers[k],layers[-1-k]]]==atomic_numbers[e]).mean() for k in range(5)];err=max(err,float(np.max(abs(v-tab[col]))))
@@ -36,7 +36,7 @@ def distributions():
   case=R/'workflows'/facet/'equi-atomic/cases'/site;cache=case/'site_predictions_no_shift.npz';metafile=case/'activity_no_shift.json'
   arrays,meta=evaluate(case)
   np.savez_compressed(cache,**arrays);metafile.write_text(json.dumps(meta,indent=2));print('EVALUATED',tag,meta['activities'],flush=True)
-  fig='4' if tag in ['Pt','fcc100_hollow'] else 'S14';out=R/f'Fig_{fig}/data';out.mkdir(parents=True,exist_ok=True)
+  fig='4' if tag in ['Pt','fcc100_hollow'] else 'S17';out=R/f'Fig_{fig}/data';out.mkdir(parents=True,exist_ok=True)
   elements=meta['elements'];opt=meta['optimum_eV'];allv=np.concatenate([arrays[k+'_values'].ravel() for k in ['random','cemc','shuffled']])
   if tag=='Pt':
    ref=np.asarray(json.loads((out/'Pt_bin_reference.json').read_text())['common_bin_edges_eV']);width=ref[1]-ref[0];shifts=np.asarray([{'Ir':.05068,'Pd':.53799,'Pt':.28892,'Rh':.20160,'Ru':.20917}[e] for e in elements]);extra=np.concatenate([(arrays[k+'_values']-arrays[k+'_fractions']@shifts).ravel() for k in ['random','cemc','shuffled']]);lo=min(allv.min(),extra.min(),opt)-.06;hi=max(allv.max(),extra.max(),opt)+.06;left=ref[0]+min(0,int(np.floor((lo-ref[0])/width)))*width;right=ref[-1]+max(0,int(np.ceil((hi-ref[-1])/width)))*width;edges=np.linspace(left,right,int(round((right-left)/width))+1)
@@ -58,7 +58,7 @@ def distributions():
    folder=R/'Fig_5/data'/('Pt' if tag=='Pt' else 'Fe');tab=pd.read_csv(next(folder.glob('*site_values.csv')));col='OH_BE_eV' if tag=='Pt' else 'deltaG_H_eV';CHECK[tag+'_Fig5_site_energy_max_error']=float(np.max(abs(tab[col].to_numpy()-arrays['random_values'].ravel())))
   if tag=='Pt':
    original_pt=pd.read_csv(R/'analysis/equiatomic/original_Pt_no_shift_activity.csv');CHECK['Pt_activity_max_error']=max(abs(meta['activities'][m]-original_pt.loc[original_pt.method==om,'activity_no_log'].mean()) for m,om in zip(METHODS,['Random','CEMC','CEMC + layer shuffle']))
-  figmass='6' if tag in ['Pt','fcc100_hollow'] else 'S15';massdir=R/f'Fig_{figmass}/data'/tag
+  figmass='6' if tag in ['Pt','fcc100_hollow'] else 'S19';massdir=R/f'Fig_{figmass}/data'/tag
   if tag=='Pt':shifts=json.loads((massdir/'probability_mass_and_paired_bootstrap_requested_shift_metadata.json').read_text())['BE_shifts_eV'];file=massdir/'probability_mass_weighted_histograms_1x5_bin_data_requested_shift.csv';rcol='random_probability_mass';ccol='cemc_probability_mass'
   else:
    row=pd.read_csv(massdir/'BE_shifts.csv').iloc[0];shifts={e:row[f'be_shift_{e}_exact_eV'] for e in elements};file=massdir/'weighted_histogram_bin_data.csv';rcol='random_fractional_probability_mass';ccol='cemc_fractional_probability_mass'
@@ -67,8 +67,11 @@ def distributions():
    t=tab[tab.element==e];edges=np.r_[t.bin_left_eV.to_numpy(),t.bin_right_eV.iloc[-1]]
    for k,col in [('random',rcol),('cemc',ccol)]:
     values=(arrays[k+'_values']-arrays[k+'_fractions']@np.asarray([shifts[e] for e in elements])).ravel();weights=arrays[k+'_fractions'].reshape(-1,5)[:,ei];counts=np.histogram(values,bins=edges,weights=weights)[0];mass=counts/counts.sum();errors.append(float(np.max(abs(mass-t[col]))))
-  CHECK[tag+'_Fig6_S15_probability_mass_max_error']=max(errors)
+  CHECK[tag+'_Fig6_S19_probability_mass_max_error']=max(errors)
 
 def main():
- surface();distributions();(R/'validation/equiatomic_numeric_checks.json').write_text(json.dumps(CHECK,indent=2));print(json.dumps(CHECK,indent=2))
+ surface();distributions();
+ import runpy
+ runpy.run_path(str(Path(__file__).with_name("activity.py")))
+ (R/'validation/equiatomic_numeric_checks.json').write_text(json.dumps(CHECK,indent=2));print(json.dumps(CHECK,indent=2))
 if __name__=='__main__':main()

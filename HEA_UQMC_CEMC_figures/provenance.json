@@ -1054,5 +1054,320 @@
     "source": "/home/jinsookim/HEA_MC/FeCoNiPtPd_HER/fit_exp/uqmc_new_BE_shift_fcc_111/individual_slab_joint_probability_tsne_analysis/top/log_activity/top_log_activity_cemc_random_3d_histogram_with_axis_marginals.png",
     "destination": "validation/reference_images/Fe_fcc111_top_histogram.png",
     "sha256": "426b1686aafd965c878e039e1ec11819b23fdc6c15e870e6f3d488bc07b08142"
+  },
+  {
+    "source": "analysis/equiatomic/activity.py and unshifted site predictions",
+    "destination": "Fig_4/data/fcc100_hollow_activity.csv",
+    "sha256": "05c15f24c94124dc23ff560c5e4c971416bd0d0e5480ec8cc6965b5306d7f36d",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "analysis/equiatomic/activity.py and unshifted site predictions",
+    "destination": "Fig_4/data/fcc100_hollow_contributions.csv",
+    "sha256": "2cb2d0530db6b6a246f9154cab409014c3132bf5f64dbe55120d9d348c18ffa9",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "analysis/equiatomic/activity.py and unshifted site predictions",
+    "destination": "Fig_4/data/Pt_activity.csv",
+    "sha256": "b30452003dbf1c30f6d53162ae509b9b15c66927709adab5f4e0beb97a881ed0",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "analysis/equiatomic/activity.py and unshifted site predictions",
+    "destination": "Fig_4/data/Pt_contributions.csv",
+    "sha256": "8e5683510ae2d12bc6eb0f1a1710bae0bf607633048b546f28132c0aae1c00ae",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "10percent_increased_sigma/metricwise_analysis",
+    "destination": "Fig_S7/data/100_bridge_deltas.csv",
+    "sha256": "7c7c1e2a3f74a4b4157f38cb069c6c14363bc5fbf0d06e3a4e0b9287905680b8",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "10percent_increased_sigma/metricwise_analysis",
+    "destination": "Fig_S7/data/100_hollow_deltas.csv",
+    "sha256": "a7ded4df40efc9dc4073415ba22a0f4816ac45b58100c27b06641ac4ad4ba257",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "10percent_increased_sigma/metricwise_analysis",
+    "destination": "Fig_S7/data/110_bridge_deltas.csv",
+    "sha256": "d834656fefcedba5f69c8ebe251519d8c03ad88d08fbd892bcb7a920e0b3fb97",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "10percent_increased_sigma/metricwise_analysis",
+    "destination": "Fig_S7/data/111_fcc_deltas.csv",
+    "sha256": "9f35abbf778d48df590589b7ba67c26724e2eb7b4a9048a3777541c1ca569237",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "10percent_increased_sigma/metricwise_analysis",
+    "destination": "Fig_S7/data/111_top_deltas.csv",
+    "sha256": "7481f9e55a679ab05644dd98552026dc36649abf1ed6af826e239bab30a77bda",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "10percent_increased_sigma/metricwise_analysis",
+    "destination": "Fig_S7/data/ML1_deltas.csv",
+    "sha256": "391c768f05a8929058b124be2254e0514d82f85f1038527038f8d25718811263",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "10percent_increased_sigma/metricwise_analysis",
+    "destination": "Fig_S7/data/ML2_deltas.csv",
+    "sha256": "d190453c87c0ad4aab5e1089f98d0418f1d43607d09309b419a0ec2c48238a07",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "10percent_increased_sigma/metricwise_analysis",
+    "destination": "Fig_S7/data/ML3_deltas.csv",
+    "sha256": "ce3125314c5050120a0aad706f9ab09269ba8a835df2748be3b0a3963648f6dc",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "10percent_increased_sigma/metricwise_analysis",
+    "destination": "Fig_S7/data/ML4_deltas.csv",
+    "sha256": "aeb41282dceb5bfdde1518c9dd9f518e12a82d5011ee8de18eaefd79a6af923c",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "10percent_increased_sigma/metricwise_analysis",
+    "destination": "Fig_S7/data/ML5_deltas.csv",
+    "sha256": "0ce82612a960c19ec22228c4d2302519aca671767e1b0011239238fcd010e495",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "10percent_increased_sigma/metricwise_analysis",
+    "destination": "Fig_S7/data/ML6_deltas.csv",
+    "sha256": "7861b29fd4a18501735fa1b42ec473cd5e9878c082b3b0dd745ab5f81bf4bf63",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "Fig1_fixed_temperature/2000 and 300 representative trials",
+    "destination": "Fig_S8/data/representatives.json",
+    "sha256": "4bfa27a93151af79625a0eaec6f11fb1c484b779a2d77d558893aec4c2897bc9",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "PtPdRhRuIr and FeCoNiPtPd_HER revision/2_5 distributions and activity_summary.csv",
+    "destination": "Fig_S18/data/H_activity_summary.csv",
+    "sha256": "bf3805dd10d4fe6754ea3d22b2a443e0cf698d2d52385f5452683d9859e066ac",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "PtPdRhRuIr and FeCoNiPtPd_HER revision/2_5 distributions and activity_summary.csv",
+    "destination": "Fig_S18/data/H_deltaG_distributions.csv",
+    "sha256": "f0f58a9cc036954c6761a73e27436076bb567da49c274dd93db2e242538257a3",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "PtPdRhRuIr and FeCoNiPtPd_HER revision/2_5 distributions and activity_summary.csv",
+    "destination": "Fig_S18/data/OH_activity_summary.csv",
+    "sha256": "859b0c8f9692e84fe51d89ef305d3598f91b2be283d90aa99aabc945b2939bb1",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "PtPdRhRuIr and FeCoNiPtPd_HER revision/2_5 distributions and activity_summary.csv",
+    "destination": "Fig_S18/data/OH_oh_distributions.csv",
+    "sha256": "d960cc40920675a5037946e32df2aa73a4df23453167ce3ed74049c8442aed66",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "revision/2_5 weighted-lattice calculations and revised 2-5 paired formation table",
+    "destination": "Fig_S20/data/adsorption.csv",
+    "sha256": "a1abd52ca6087fd130309810549e4006da880b3f959de13f9b021615dfcd5d8b",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "revision/2_5 weighted-lattice calculations and revised 2-5 paired formation table",
+    "destination": "Fig_S20/data/formation.csv",
+    "sha256": "ec11c217d0efa3c00fce9d6050bc3d35cf89e5694aeb88385c64155e62d15c75",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "revision/2_5 weighted-lattice calculations and revised 2-5 paired formation table",
+    "destination": "Fig_S20/data/study1_compositions.csv",
+    "sha256": "baf524eb5c135c3ed233b9671d165a261f5605bd04fe4000961e81f0eb71da55",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "revision/2_5 weighted-lattice calculations and revised 2-5 paired formation table",
+    "destination": "Fig_S20/data/study2_compositions.csv",
+    "sha256": "fd7e8ad7afd12e24bc42aa8decefc1ba405f34c41eb607e2d972ccae46ceab48",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "revision/2_5 weighted-lattice calculations and revised 2-5 paired formation table",
+    "destination": "Fig_S20/data/study3_compositions.csv",
+    "sha256": "f2f0cf919255dc1cc2e285e0238561d789003770fbf60ad8dea7c09ca0ef7fbb",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "PtPdRhRuIr/revision/2_4/energy_traces/mc_energy_data.csv",
+    "destination": "Fig_S21/data/mc_energy_data.csv",
+    "sha256": "e5b83e80001927273ade1621f41c1862a2c40f16b23a7c06fd4ef28235334c28",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "PtPdRhRuIr/revision/2_4/per_snapshot.csv",
+    "destination": "Table_S12/data/per_snapshot.csv",
+    "sha256": "50f71fd8c8e67779a0c0eac4282364fa24968c15c3a7d77e35f87b8423ec704f",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "10percent_increased_sigma/metricwise_analysis/fixed_temperature and best_temperature_table/probabilities",
+    "destination": "Table_S10/data/fixed/100_bridge.csv",
+    "sha256": "5c39717796cb0f73030d0fbff3fbe77c05eb66fe98c7cd514abb4d21ffcaa6b9",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "10percent_increased_sigma/metricwise_analysis/fixed_temperature and best_temperature_table/probabilities",
+    "destination": "Table_S10/data/fixed/100_hollow.csv",
+    "sha256": "6caed1b86446fa37a287fa67eb575b311602999fc0b1c1770a52a26e6322059d",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "10percent_increased_sigma/metricwise_analysis/fixed_temperature and best_temperature_table/probabilities",
+    "destination": "Table_S10/data/fixed/110_bridge.csv",
+    "sha256": "20c591d3dc2307308a4e23a410f43470dfa26823ba5e528fc48efdd2b372725d",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "10percent_increased_sigma/metricwise_analysis/fixed_temperature and best_temperature_table/probabilities",
+    "destination": "Table_S10/data/fixed/111_fcc.csv",
+    "sha256": "a293d2fc13a8b603c4f37cc40c53f9ee2954303516b1d46efc20d8a9dc2178cb",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "10percent_increased_sigma/metricwise_analysis/fixed_temperature and best_temperature_table/probabilities",
+    "destination": "Table_S10/data/fixed/111_top.csv",
+    "sha256": "110c095494c9d81c0ad52168951d09af2fadaa4a7e108b11d8ce45f29634bb08",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "10percent_increased_sigma/metricwise_analysis/fixed_temperature and best_temperature_table/probabilities",
+    "destination": "Table_S10/data/fixed/ML1.csv",
+    "sha256": "79a1aee000ad65e44bb5a6ed44704b27743139eef99c70718c549d5ed5d9db11",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "10percent_increased_sigma/metricwise_analysis/fixed_temperature and best_temperature_table/probabilities",
+    "destination": "Table_S10/data/fixed/ML2.csv",
+    "sha256": "44b1bc3abe2d96f88f916437df312767db5e5e085402da06f4cfcf5e4864a166",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "10percent_increased_sigma/metricwise_analysis/fixed_temperature and best_temperature_table/probabilities",
+    "destination": "Table_S10/data/fixed/ML3.csv",
+    "sha256": "15eb76ab7e178d6c78c2d92eb19924e54b2b87b3e6cb90f70c2ed6975f5bf0af",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "10percent_increased_sigma/metricwise_analysis/fixed_temperature and best_temperature_table/probabilities",
+    "destination": "Table_S10/data/fixed/ML4.csv",
+    "sha256": "7ff4d5bfcb0785cf1d8d14e24b8b7c65d227bf7e24745d6f5f47ea2baa7cc598",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "10percent_increased_sigma/metricwise_analysis/fixed_temperature and best_temperature_table/probabilities",
+    "destination": "Table_S10/data/fixed/ML5.csv",
+    "sha256": "15051af6a5f1390f0b2154c14c46f45dae80202f019c1ef11032c2b8060712a6",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "10percent_increased_sigma/metricwise_analysis/fixed_temperature and best_temperature_table/probabilities",
+    "destination": "Table_S10/data/fixed/ML6.csv",
+    "sha256": "200d3a5ae187de6dd7f19105bb41a43aedb705daf513ae8a09bafa6cdb7553c0",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "10percent_increased_sigma/metricwise_analysis/fixed_temperature and best_temperature_table/probabilities",
+    "destination": "Table_S10/data/selected/100_bridge.csv",
+    "sha256": "3e8eca0aa67dc11af0390b0f38cc102970df824e779e50331bff8e17e88fc8c7",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "10percent_increased_sigma/metricwise_analysis/fixed_temperature and best_temperature_table/probabilities",
+    "destination": "Table_S10/data/selected/100_hollow.csv",
+    "sha256": "b5e9414b42e0b102bee57e0a26eb6ecae49ea21fe880f846311b65180dab34e5",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "10percent_increased_sigma/metricwise_analysis/fixed_temperature and best_temperature_table/probabilities",
+    "destination": "Table_S10/data/selected/110_bridge.csv",
+    "sha256": "080193975380402a3c2e0b45e1ce8992c845ffa00b01d9c501c6906f8bd8286e",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "10percent_increased_sigma/metricwise_analysis/fixed_temperature and best_temperature_table/probabilities",
+    "destination": "Table_S10/data/selected/111_fcc.csv",
+    "sha256": "62b42869689a4d959d1561333201ba3d792ef62759caf71605a1d8aa9e801b05",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "10percent_increased_sigma/metricwise_analysis/fixed_temperature and best_temperature_table/probabilities",
+    "destination": "Table_S10/data/selected/111_top.csv",
+    "sha256": "1b96d0c89fbaec2534bf7d2f468d09cf76ccc0d26d36e3d2cc7628bbe2d0a0e6",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "10percent_increased_sigma/metricwise_analysis/fixed_temperature and best_temperature_table/probabilities",
+    "destination": "Table_S10/data/selected/ML1.csv",
+    "sha256": "c093aed14e284d4a452a7d2706a16b20c4207661b6dd01e1588fd22ef4963fbd",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "10percent_increased_sigma/metricwise_analysis/fixed_temperature and best_temperature_table/probabilities",
+    "destination": "Table_S10/data/selected/ML2.csv",
+    "sha256": "3fa774a0907b82fd5c4af4d4cc62d29a72c684743d4d82cf57a18f78f5437269",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "10percent_increased_sigma/metricwise_analysis/fixed_temperature and best_temperature_table/probabilities",
+    "destination": "Table_S10/data/selected/ML3.csv",
+    "sha256": "1a1620a1db9cb87fc88c977549bdef9ae986682980bbf717d745c20c080350a9",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "10percent_increased_sigma/metricwise_analysis/fixed_temperature and best_temperature_table/probabilities",
+    "destination": "Table_S10/data/selected/ML4.csv",
+    "sha256": "d81e3943374c514fd5e8aa5be96ebaebfe9b7f0886e466e47abd4178835e39e5",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "10percent_increased_sigma/metricwise_analysis/fixed_temperature and best_temperature_table/probabilities",
+    "destination": "Table_S10/data/selected/ML5.csv",
+    "sha256": "22ad7637dc8fa50456e18dcdffedb4decfebdd0fed926ab74ad3edfc05b7ee12",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "10percent_increased_sigma/metricwise_analysis/fixed_temperature and best_temperature_table/probabilities",
+    "destination": "Table_S10/data/selected/ML6.csv",
+    "sha256": "ebf0e41d7225e6d831df815993c50d9d762892734c166208535b3b6a638b9aeb",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "Study 1 temperature_probabilities_sigma_increase.csv",
+    "destination": "Table_S10/data/temperature_probabilities_sigma_increase.csv",
+    "sha256": "d4a6469e314ec7ffc9f2a27a5f0131c8f66ba3a4384e440897e735f37ec2e528",
+    "encoding": "UTF-8, LF"
+  },
+  {
+    "source": "Revised Manuscript_clean.docx Table 1",
+    "destination": "Table_1/manuscript_reference.json",
+    "sha256": "a454bd80804b4bd8bac52cdd7a1a0c9fcd5f1ff2d4c82d1076548bc3ea688c04"
+  },
+  {
+    "source": "Revised SI.docx Table S10",
+    "destination": "Table_S10/manuscript_reference.json",
+    "sha256": "0a8118cee7e6f0f40c5af1c238df71acb2a24c4cc153fcf1655254d64f1b6659"
+  },
+  {
+    "source": "Revised SI.docx Table S12",
+    "destination": "Table_S12/manuscript_reference.json",
+    "sha256": "ee236227128db9a9a29f72d745df5c3895832c7f9e2a40f8bd4db7363a487a8d"
   }
 ]

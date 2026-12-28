@@ -41,7 +41,7 @@ python run.py score --slab-root outputs/activity --output outputs/scores
 
 The wrapper scores all 1,400 compositions, matching the historical histogram tables. The underlying script also retains its center-cross exclusion mode; omit `--include-center-cross` when calling that script directly to score the 1,317-composition subset. These are distinct analysis scopes. The supplied figure inputs preserve the actual original scope of each panel.
 
-Study 1 uses Gaussian CRPS with the run standard deviation. The other datasets use a different empirical-distribution CRPS implementation. Do not exchange their scoring routines. The original scripts for continuous-KDE representative selection, global best-score selection, clipping, and map rendering are retained under `scripts/`. For direct figure reproduction with no simulation, use the root `Fig_1`, `Fig_2`, `Fig_S10`, and `Fig_S12` folders.
+Study 1 uses Gaussian CRPS with the run standard deviation. The other datasets use a different empirical-distribution CRPS implementation. Do not exchange their scoring routines. The original scripts for continuous-KDE representative selection, global best-score selection, clipping, and map rendering are retained under `scripts/`. For direct figure reproduction with no simulation, use the root `Fig_1`, `Fig_2`, `Fig_S13`, and `Fig_S15` folders.
 
 ## Small verification sample
 

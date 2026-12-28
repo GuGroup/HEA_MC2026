@@ -1,0 +1,4 @@
+case,temperature,tau,mse,crps
+ML5,2000,5122,5008,4256
+ML5,300,4630,4620,4358
+ML5,Best,5679,5855,4579

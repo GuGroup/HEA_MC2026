@@ -84,5 +84,5 @@ def layers():
  save(fig)
 def main():
  plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'axes.labelsize':11,'axes.linewidth':.8,'pdf.fonttype':42,'ps.fonttype':42})
- {'Fig_3':figure3,'Fig_4':density,'Fig_5':figure5,'Fig_6':mass,'Fig_S13':layers,'Fig_S14':density,'Fig_S15':mass}[BASE.name]()
+ {'Fig_3':figure3,'Fig_4':density,'Fig_5':figure5,'Fig_6':mass,'Fig_S16':layers,'Fig_S17':density,'Fig_S19':mass}[BASE.name]()
 if __name__=='__main__':main()

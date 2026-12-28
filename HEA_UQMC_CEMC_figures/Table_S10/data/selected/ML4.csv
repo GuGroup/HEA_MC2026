@@ -1,0 +1,4 @@
+case,temperature,tau,mse,crps
+ML4,2000,4554,4133,4898
+ML4,300,4981,3826,3774
+ML4,Best,5527,4902,4949

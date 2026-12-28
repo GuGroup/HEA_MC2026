@@ -34,4 +34,4 @@ Use a production runtime configuration, not one ending in `_sample.ini`, for the
 
 ## Equiatomic calculations
 
-See [equi-atomic/README.md](equi-atomic/README.md) for the independent 20-run equiatomic CEMC calculations and Figures 3-6, S13-S15.
+See [equi-atomic/README.md](equi-atomic/README.md) for the independent 20-run equiatomic CEMC calculations and Figures 3-6, S16-S19.

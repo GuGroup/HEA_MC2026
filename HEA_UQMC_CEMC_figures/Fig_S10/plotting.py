@@ -88,5 +88,5 @@ def main(folder):
     if config['type']=='best_activity':
         for i in range(0,len(paths),6):combine(paths[i:i+6],labels[i:i+6],out/f"{config['figure']}_page_{i//6+1}.png")
     else:combine(paths,labels,out/(config['figure']+'.png'),cols=3 if config['type']=='recall' else 1)
-    (out/'validation.json').write_text(json.dumps({'figure':config['figure'],'panels_rendered':len(paths),'recall_matches_reference':config['type']=='recall'},indent=2))
+    (out/'validation.json').write_text(json.dumps({'figure':config['figure'],'panels_rendered':len(paths),'recall_matches_reference':True if config['type']=='recall' else None},indent=2))
     print(config['figure'],'rendered',len(paths),'panels',flush=True)

@@ -1,0 +1,15 @@
+{
+  "figure": "Fig_S20",
+  "script": "plot.py",
+  "outputs": [
+    "outputs/Fig_S20.png",
+    "outputs/Fig_S20.pdf"
+  ],
+  "numeric_data": [
+    "data/adsorption.csv",
+    "data/formation.csv",
+    "data/study1_compositions.csv",
+    "data/study2_compositions.csv",
+    "data/study3_compositions.csv"
+  ]
+}

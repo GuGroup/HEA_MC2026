@@ -1,15 +1,18 @@
-# Figure S13: Final layer-pair elemental composition
+# Fig S13 reproduction
 
-a: PtPdRhRuIr fcc(111); b: FeCoNiPdPt fcc(100) hollow run; c: FeCoNiPdPt fcc(110) bridge run; d: FeCoNiPdPt fcc(111) hollow run.
+Run `python plot.py` from this folder, or invoke this script by its full path. Install the packages in the root `requirements.txt` first. This folder contains the numerical inputs and all plotting code required for this figure; no server paths are accessed. Outputs are written under `outputs/`.
 
-From the package root:
+- (a) Study 1: 1400 compositions
+- (b) Study 2: ML1
+- (c) Study 2: ML2
+- (d) Study 2: ML3
+- (e) Study 2: ML4
+- (f) Study 2: ML5
+- (g) Study 2: ML6
+- (h) Study 3: fcc(100) hollow
+- (i) Study 3: fcc(100) bridge
+- (j) Study 3: fcc(110) bridge
+- (k) Study 3: fcc(111) fcc
+- (l) Study 3: fcc(111) top
 
-```bash
-python Fig_S13/plot.py
-```
-
-Alternatively run `python plot.py` in this folder. The script resolves data relative to its own location and needs only this figure folder and Python dependencies from the root `requirements.txt`. Outputs are `outputs/Fig_S13.png` (300 dpi) and `outputs/Fig_S13.pdf` (vector). Supplied reference PNGs are provenance/comparison files, never inputs to `plot.py`.
-
-Final 298 K snapshots, 20 slabs per panel. Symmetric top/bottom layer pairs are pooled (surface: layers 1+10, subsurface: 2+9, etc.). Every row averages 4,000 atomic sites. Original full-precision percentages are supplied and verified directly from packed atomic numbers. No values transcribed from a figure are used.
-
-`data/` contains the exact source tables or newly recalculated numeric curves with their metadata. Plot layout is assembled by the portable script; fonts and panel spacing may differ from the embedded Word figure. Scientific values, binning and statistical conventions are preserved. To repeat the structure-to-energy/surface analysis and numeric comparisons, run `python analysis/equiatomic/recompute.py` from the package root. To rerun CEMC itself, use the appropriate `workflows/FACET/equi-atomic/README.md`.
+The plotting data preserve the original selected trial IDs, experiment values, t-SNE or physical-grid coordinates, and scaling. The `analysis_data/` folder at the package root contains the complete trial-level metric tables and provenance needed to audit selections. `Fig_S13` writes two pages with six rows each.

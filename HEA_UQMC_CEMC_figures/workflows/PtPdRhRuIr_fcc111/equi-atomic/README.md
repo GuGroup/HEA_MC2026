@@ -11,7 +11,7 @@ Install the root `requirements.txt`. CEMC generation requires Linux, a C++17 com
 python run.py export --site top --temperature 298 --output exported_final
 # Predict adsorption energies and activity without another MC calculation.
 python run.py evaluate --site top --output evaluated_no_shift
-# Apply the exact shifts used for Fig. 6 or S15.
+# Apply the exact shifts used for Fig. 6 or S19.
 python run.py evaluate --site top \
   --shifts cases/top/figure_mass_BE_shifts.json --output evaluated_shifted
 ```
@@ -43,7 +43,7 @@ The historical site cases used different seeds even on the same facet. Their con
 - `cases/SITE/inputs/`: CE coefficients/topology, activity model, geometry template, schedule and equiatomic composition.
 - `cases/SITE/config.json`: portable configuration; `inputs/equi_atomic.ini` preserves the original absolute-path configuration for provenance only.
 - `cases/SITE/structures.npz`: losslessly stored atomic numbers `Z[temperature,run,atom]`, `random_Z[run,atom]`, cell, fractional positions, PBC, energies and MC steps. The saved geometry here retains the original double precision.
-- `cases/SITE/site_predictions_no_shift.npz`, `activity_no_shift.json`: cached predictions used by Fig. 4/S14 and independently checked against the source statistics.
+- `cases/SITE/site_predictions_no_shift.npz`, `activity_no_shift.json`: cached predictions used by Fig. 4/S17 and independently checked against the source statistics.
 - `dense_10K/`: original dense archive, its schedule and provenance. Its existing fractional-coordinate precision is preserved as supplied.
 
 ```python

@@ -127,23 +127,19 @@ def draw_inward_tau_ticks(ax, limits) -> None:
                 color="black", linewidth=1.15, alpha=1.0, zorder=2050,
             )
 
-def plot_hist(data_dir, output_dir, ml: int) -> None:
-    outdir = data_dir
-    xlabel_pad, ylabel_pad, zlabel_pad = (22, 22, 30)
-    cpoints = pd.read_csv(outdir / "cemc_10000_trial_points_with_kde_probability.csv")
-    rpoints = pd.read_csv(outdir / "random_10000_trial_points_with_kde_probability.csv")
-    summary = pd.read_csv(outdir / "selected_kde_representative_trials.csv").iloc[0]
-    csel = selected_point(cpoints, int(summary["cemc_trial"]))
-    rsel = selected_point(rpoints, int(summary["random_trial"]))
-    frames = [("CEMC", cpoints, csel), ("Homogeneous", rpoints, rsel)]
+def render(cpoints, rpoints, summary, output_dir):
+    xlabel_pad, ylabel_pad, zlabel_pad = (22,22,30)
+    csel = selected_point(cpoints, int(summary["2000"]))
+    rsel = selected_point(rpoints, int(summary["300"]))
+    frames = [("CEMC 2000 K", cpoints, csel), ("CEMC 300 K", rpoints, rsel)]
 
     probabilities = np.concatenate([
         frame["kde_probability"].to_numpy(float) for _, frame, _ in frames
     ])
     norm = Normalize(vmin=float(probabilities.min()), vmax=float(probabilities.max()))
 
-    # Match both panels to the original convention: CEMC-derived limits and ticks.
-    cxyz = cpoints[["tau", "mse", "crps"]].to_numpy(float)
+    # Match both panels to the original convention: limits and ticks across both temperatures.
+    cxyz = pd.concat([cpoints,rpoints])[["tau", "mse", "crps"]].to_numpy(float)
     limits = []
     for axis_index, values in enumerate(cxyz.T):
         lo, hi = float(values.min()), float(values.max())
@@ -192,7 +188,7 @@ def plot_hist(data_dir, output_dir, ml: int) -> None:
                 r"Kendall $\tau_b$", labelpad=xlabel_pad, fontsize=axis_title_size
             )
             ax.set_ylabel("MSE", labelpad=ylabel_pad, fontsize=axis_title_size)
-            current_zlabel_pad = 38
+            current_zlabel_pad = 46
             ax.set_zlabel(
                 "CRPS", labelpad=current_zlabel_pad, fontsize=axis_title_size
             )
@@ -210,27 +206,27 @@ def plot_hist(data_dir, output_dir, ml: int) -> None:
             remove_grid(ax)
             draw_black_cube(ax, limits)
 
-        # Make the Homogeneous panel geometrically identical to the CEMC panel.
+        # Use the same geometry for both temperatures.
         # This explicitly synchronizes everything that a 3-D Axes may otherwise
         # derive independently from its own artists.
-        cemc_ax, homogeneous_ax = axes
-        homogeneous_ax.set_xlim3d(cemc_ax.get_xlim3d())
-        homogeneous_ax.set_ylim3d(cemc_ax.get_ylim3d())
-        homogeneous_ax.set_zlim3d(cemc_ax.get_zlim3d())
-        homogeneous_ax.set_xticks(cemc_ax.get_xticks())
-        homogeneous_ax.set_yticks(cemc_ax.get_yticks())
-        homogeneous_ax.set_zticks(cemc_ax.get_zticks())
-        homogeneous_ax.set_box_aspect(cemc_ax.get_box_aspect())
-        homogeneous_ax.view_init(
+        cemc_ax, cool_ax = axes
+        cool_ax.set_xlim3d(cemc_ax.get_xlim3d())
+        cool_ax.set_ylim3d(cemc_ax.get_ylim3d())
+        cool_ax.set_zlim3d(cemc_ax.get_zlim3d())
+        cool_ax.set_xticks(cemc_ax.get_xticks())
+        cool_ax.set_yticks(cemc_ax.get_yticks())
+        cool_ax.set_zticks(cemc_ax.get_zticks())
+        cool_ax.set_box_aspect(cemc_ax.get_box_aspect())
+        cool_ax.view_init(
             elev=cemc_ax.elev,
             azim=cemc_ax.azim,
             roll=getattr(cemc_ax, "roll", 0),
             vertical_axis="z",
         )
         cpos = cemc_ax.get_position()
-        hpos = homogeneous_ax.get_position()
+        hpos = cool_ax.get_position()
         homogeneous_shift = 0.018
-        homogeneous_ax.set_position([
+        cool_ax.set_position([
             hpos.x0 + homogeneous_shift, cpos.y0, cpos.width, cpos.height
         ])
         for ax in axes:
@@ -247,7 +243,7 @@ def plot_hist(data_dir, output_dir, ml: int) -> None:
         for ax, method in zip(axes, ("CEMC", "Homogeneous")):
             panel_title_size = 36
             ax.text2D(
-                0.5, 0.955, method, transform=ax.transAxes,
+                0.5, 0.955, ("CEMC 2000 K" if method=="CEMC" else "CEMC 300 K"), transform=ax.transAxes,
                 ha="center", va="bottom", fontsize=panel_title_size, zorder=4000,
             )
 
@@ -263,58 +259,3 @@ def plot_hist(data_dir, output_dir, ml: int) -> None:
         fig.savefig(stem.with_suffix(".png"), dpi=250, facecolor="white")
         fig.savefig(stem.with_suffix(".pdf"), dpi=250, facecolor="white")
         plt.close(fig)
-
-    metadata = {
-        "ml": ml,
-        "source_points": {
-            "cemc": "cemc_10000_trial_points_with_kde_probability.csv",
-            "homogeneous": "random_10000_trial_points_with_kde_probability.csv",
-        },
-        "axis_histogram_bins": NBINS,
-        "axis_histogram_scaling": "each marginal normalized independently to its maximum; visual height occupies 17% of adjacent axis span",
-        "axis_histogram_placement": "Kendall tau outward; MSE and CRPS inward",
-        "axis_tick_label_placement": "Kendall tau numbers at pad=-22; default tick lines hidden and custom ticks drawn inward along +MSE; MSE default outside; CRPS unchanged at pad=8",
-        "mse_lower_axis_padding_fraction": 0.12,
-        "tau_upper_axis_limit": 0.9,
-        "typography": {
-            "panel_title": 36,
-            "axis_title": 30,
-            "axis_tick_label": 20,
-            "colorbar_title": 32,
-            "colorbar_tick_label": 24,
-            "colorbar_text": "Probability",
-        },
-        "ml4_layout_adjustments": {
-            "cemc_crps_label_pad": 38,
-            "homogeneous_crps_label_pad": 38,
-            "homogeneous_panel_x_shift": 0.018,
-            "colorbar_x_shift": 0.045,
-            "kendall_tick_label_pad": -22,
-        },
-        "grid": "disabled",
-        "figure_title": "removed",
-        "legend": "removed",
-        "box_aspect": "1:1:1",
-        "box_edges": "12 black lines",
-        "panel_geometry": "Homogeneous synchronized to CEMC limits, ticks, camera, box aspect, width, height, and vertical position",
-        "panel_title_y": 0.955,
-        "panel_title_placement": "2-D text outside and immediately above each 3-D cube",
-        "autoscale": "disabled after CEMC limits and ticks are copied to Homogeneous",
-        "marginal_histogram_attachment": "three shared CEMC-coordinate black baselines; CRPS attached to the x-max/y-max tick-number edge",
-        "selected_point_axis_guides": "black dashed lines from each selected star to its tau, MSE, and CRPS number axes",
-        "axis_label_padding": {
-            "kendall_tau_b": xlabel_pad,
-            "mse": ylabel_pad,
-            "crps": 38,
-        },
-        "axis_limits": "CEMC-derived and shared by both panels",
-        "selected_trials": {
-            "cemc": int(summary["cemc_trial"]),
-            "homogeneous": int(summary["random_trial"]),
-        },
-    }
-    (output_dir / "histogram_metadata.json").write_text(
-        json.dumps(metadata, indent=2) + "\n"
-    )
-    print(stem.with_suffix(".png"))
-    print(stem.with_suffix(".pdf"))

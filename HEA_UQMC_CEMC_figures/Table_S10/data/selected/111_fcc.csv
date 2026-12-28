@@ -1,0 +1,4 @@
+case,temperature,tau,mse,crps
+111_fcc,2000,3763,3109,3400
+111_fcc,300,3928,3202,4338
+111_fcc,Best,4362,4484,5288

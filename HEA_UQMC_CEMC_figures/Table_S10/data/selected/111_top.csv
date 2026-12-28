@@ -1,0 +1,4 @@
+case,temperature,tau,mse,crps
+111_top,2000,5830,3600,3466
+111_top,300,5386,4648,6490
+111_top,Best,6508,6064,6923

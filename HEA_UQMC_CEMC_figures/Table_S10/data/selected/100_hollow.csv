@@ -1,0 +1,4 @@
+case,temperature,tau,mse,crps
+100_hollow,2000,5176,5532,5538
+100_hollow,300,4848,4585,5248
+100_hollow,Best,5670,6885,6780

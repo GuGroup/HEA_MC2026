@@ -35,7 +35,7 @@ def figure3():
  save(fig)
 def density():
  cases=['Pt','fcc100_hollow'] if BASE.name=='Fig_4' else ['fcc100_bridge','fcc110_bridge','fcc111_hollow','fcc111_top']
- fig,axes=plt.subplots(len(cases),3,figsize=(12.5,3.7*len(cases)),squeeze=False,layout='constrained')
+ fig,axes=plt.subplots(len(cases),4,figsize=(17.5,3.7*len(cases)),squeeze=False,layout='constrained')
  for row,case in enumerate(cases):
   tab=pd.read_csv(DATA/f'{case}_density.csv');meta=json.loads((DATA/f'{case}_metadata.json').read_text());colors=PT if case=='Pt' else FE;els=['Ir','Pd','Pt','Rh','Ru'] if case=='Pt' else list(meta['elements']);mx=tab.density.max()*1.12
   for col,method in enumerate(METHODS):
@@ -49,6 +49,13 @@ def density():
    if col==0:
     ax.legend(ncol=2,frameon=False,fontsize=8,loc='upper left');ax.set_ylabel('Probability density');ax.text(-.12,1.08,f'({chr(97+row)})',transform=ax.transAxes,fontweight='bold',fontsize=13)
    else:ax.tick_params(labelleft=False)
+  ax=axes[row,3]
+  curves=pd.read_csv(DATA/f'{case}_activity.csv')
+  for m,color,style in zip(METHODS[1:]+METHODS[:1],['#007585','#b24d1e','#71499b'],['-','--','-.']):
+   ax.plot(curves.energy_eV,curves[m],color=color,ls=style,lw=1.8,label=m)
+  ax.axvline(meta['optimum_eV'],ls=':',color='.4',lw=1)
+  ax.set(xlabel=OH if case=='Pt' else H,ylabel='Activity per site',xlim=curves.energy_eV.iloc[[0,-1]].values,ylim=(0,curves[METHODS].max().max()*1.55))
+  ax.legend(loc='upper left',frameon=False,fontsize=9)
  save(fig)
 def figure5():
  fig,axes=plt.subplots(1,2,figsize=(12,4.3),layout='constrained')
@@ -84,5 +91,5 @@ def layers():
  save(fig)
 def main():
  plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'axes.labelsize':11,'axes.linewidth':.8,'pdf.fonttype':42,'ps.fonttype':42})
- {'Fig_3':figure3,'Fig_4':density,'Fig_5':figure5,'Fig_6':mass,'Fig_S13':layers,'Fig_S14':density,'Fig_S15':mass}[BASE.name]()
+ {'Fig_3':figure3,'Fig_4':density,'Fig_5':figure5,'Fig_6':mass,'Fig_S16':layers,'Fig_S17':density,'Fig_S19':mass}[BASE.name]()
 if __name__=='__main__':main()

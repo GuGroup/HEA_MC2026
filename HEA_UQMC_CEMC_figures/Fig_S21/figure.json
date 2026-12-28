@@ -1,0 +1,11 @@
+{
+  "figure": "Fig_S21",
+  "script": "plot.py",
+  "outputs": [
+    "outputs/Fig_S21.png",
+    "outputs/Fig_S21.pdf"
+  ],
+  "numeric_data": [
+    "data/mc_energy_data.csv"
+  ]
+}
